@@ -1,7 +1,7 @@
 {
   "name": "Compound",
   "short_name": "Compound",
-  "description": "Your smart money manager. Speak it. Track it. Grow it.",
+  "description": "Your Smart Money Manager",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
