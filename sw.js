@@ -1,6 +1,6 @@
 /* Compound service worker: network-first for the app shell so updates arrive, cache fallback for offline use */
-const CACHE = 'compound-v2';
-const SHELL = ['/', '/styles.css', '/core.js', '/store.js', '/ui.js', '/screens.js', '/screens2.js', '/main.js', '/bizly.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
+const CACHE = 'compound-v3';
+const SHELL = ['/', '/styles.css', '/core.js', '/store.js', '/ui.js', '/screens.js', '/screens2.js', '/extras.js', '/main.js', '/bizly.js', '/late.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
@@ -11,3 +11,17 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.match(r).then((m) => m || fetch(r).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); return res; })));
   }
 });
+
+/* reminders: fire notifications that are due, from the snapshot the app saved (titles only, no amounts) */
+function kvOpen() { return new Promise((res, rej) => { const r = indexedDB.open('compound_notify', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+const kvGet = (db, k) => new Promise((res) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); });
+const kvSet = (db, k, v) => new Promise((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; });
+async function fireDueSW() {
+  try {
+    const db = await kvOpen(); const snap = await kvGet(db, 'snap'); if (!snap || !snap.items) return; const done = (await kvGet(db, 'done')) || {}; const now = Date.now();
+    for (const it of snap.items) { if (it.fireAt <= now && now <= it.expire && !done[it.id]) { done[it.id] = now; await self.registration.showNotification(it.title, { body: it.body, icon: '/icon-192.png', badge: '/icon-192.png', tag: it.id, data: { url: '/' } }); } }
+    await kvSet(db, 'done', done);
+  } catch (e) {}
+}
+self.addEventListener('periodicsync', (e) => { if (e.tag === 'compound-due') e.waitUntil(fireDueSW()); });
+self.addEventListener('notificationclick', (e) => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => { for (const c of cs) { if ('focus' in c) return c.focus(); } return self.clients.openWindow('/'); })); });
