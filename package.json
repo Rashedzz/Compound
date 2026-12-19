@@ -1,0 +1,11 @@
+{
+  "name": "compound",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Compound: Your Smart Money Manager",
+  "dependencies": {
+    "@vercel/blob": "3.0.0",
+    "web-push": "3.6.7"
+  },
+  "engines": { "node": ">=20" }
+}
