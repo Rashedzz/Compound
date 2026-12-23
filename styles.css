@@ -97,3 +97,26 @@ body.locked #app,body.locked #bizly,body.locked #bzCard,body.locked #bzBubble,bo
 .startrow{margin:2px 0 10px}
 @media (min-width:1000px){#app{max-width:1080px;padding:0 24px}.hero{padding:26px 30px}.hero .big{font-size:44px}.tabs{left:50%;right:auto;width:640px;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}#main>.card,#main>section.card{break-inside:avoid}.sheet{max-width:620px}.chartbox{min-height:260px}}
 @media (min-width:1000px){body.inapp #main{column-count:2;column-gap:16px}#main>*{break-inside:avoid}#main>.hero,#main>.startrow,#main>.welcome,#main>.grid2,#main>.seg,#main>.chips,#main>.quick,#main>.row.wrap{column-span:all}}
+
+/* ===== Buildings module ===== */
+.btabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:6px 0;scrollbar-width:thin}
+.btabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.btabs button.on{background:var(--brand);color:#fff;border-color:transparent}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;box-shadow:var(--shadow)}
+.bld{min-width:0}
+.drawwrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0;max-width:100%}
+.drawwrap svg,.bsvg{width:100%;height:auto;display:block}
+.b3dwrap{position:relative;background:#cfe3f2;border-radius:14px;overflow:hidden;margin:8px 0}
+.b3dwrap canvas{display:block;width:100%;touch-action:none}
+#b3dmini{position:absolute;right:8px;top:8px;width:110px;height:110px;border-radius:10px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.2);width:110px!important}
+#b3dHud,.hud{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:8px auto}
+.pad button{padding:14px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px;font-weight:700;user-select:none;-webkit-user-select:none;touch-action:none}
+.cfbars{display:flex;align-items:flex-end;gap:6px;height:120px;margin:10px 0}
+.cfbars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.cfbars i{display:block;width:100%;background:var(--brand);border-radius:6px 6px 0 0;min-height:2px}
+.cfbars span{font-size:10px;margin-top:3px;white-space:nowrap}
+.ibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;padding:6px 0}
+.steps{padding-left:18px;margin:6px 0}
+@media(min-width:1000px){.b3dwrap canvas{max-height:560px}}
