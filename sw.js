@@ -1,5 +1,5 @@
 /* Compound service worker: network-first for the app shell so updates arrive, cache fallback for offline use */
-const CACHE = 'compound-v6';
+const CACHE = 'compound-v7';
 const SHELL = ['/', '/styles.css', '/core.js', '/store.js', '/ui.js', '/screens.js', '/screens2.js', '/extras.js', '/main.js', '/bizly.js', '/late.js', '/cloud.js', '/bld1.js', '/bld2.js', '/bld3.js', '/bld4.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
