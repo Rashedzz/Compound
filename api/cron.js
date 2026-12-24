@@ -19,6 +19,7 @@ module.exports = async (req, res) => {
         } catch (e) { if (e && (e.statusCode === 404 || e.statusCode === 410)) { await L.del(b.pathname, { access: 'private' }).catch(() => {}); dropped++; } else console.error('push fail', e && e.statusCode); }
       }
     } while (cursor);
+    try { const lp = await list({ prefix: 'link/', limit: 500 }); for (const b of lp.blobs) if (now - new Date(b.uploadedAt).getTime() > 3600e3) await L.del(b.pathname, { access: 'private' }).catch(() => {}); } catch (e) { /* cleanup is best effort */ }
     return L.send(res, 200, { users, sent: sentN, dropped });
   } catch (e) { console.error('cron', e); return L.send(res, 500, { error: 'Cron failed.' }); }
 };
